@@ -1,0 +1,20 @@
+[project]
+name = "ai-engineering-python"
+version = "0.0.0"
+description = "Notes and labs while learning AI engineering with Python: LLM apps, agents and your own models"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []  # each topic adds what its labs need, e.g. `uv add boto3`
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "mypy>=1.11",
+]
+
+[tool.ruff]
+line-length = 120
+
+[tool.mypy]
+strict = true
