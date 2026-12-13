@@ -17,8 +17,8 @@
 | #  | Topic | Project step in payment-flow-python | Status |
 |----|-------|-------------------------------------|--------|
 | 1  | [LLM Fundamentals](./notes/01-llm-fundamentals.md) | Model scorecard on turning plain text into payment fields, traced in Langfuse | ⬜ |
-| 2  | [Calling LLMs and Prompt Engineering](./notes/02-llm-calls-python.md) | LLM client and the `ask` command | ⬜ |
-| 3  | [LangChain Essentials](./notes/03-langchain.md) | `ask` rebuilt with LangChain, compared with the plain client | ⬜ |
+| 2  | [Calling LLMs and Prompt Engineering](./notes/02-llm-calls-python.md) | LLM client and the `/api/assistant/drafts` endpoint | ⬜ |
+| 3  | [LangChain Essentials](./notes/03-langchain.md) | Drafts endpoint rebuilt with LangChain, compared with the plain client | ⬜ |
 | 4  | [Multimodal and Document AI](./notes/04-multimodal-documents.md) | Payments from invoice PDFs and screenshots | ⬜ |
 | 5  | [Retrieval-Augmented Generation](./notes/05-rag.md) | Explaining status and reason codes, with sources | ⬜ |
 | 6  | [Data Agents and Natural-Language Queries](./notes/06-data-agents.md) | Questions about payment history in plain language | ⬜ |
@@ -34,17 +34,17 @@
 
 ### Part 2 · Building your own models
 
-| #  | Topic | Project step in payment-flow-python | Status |
-|----|-------|-------------------------------------|--------|
-| 16 | [ML Foundations](./notes/16-ml-foundations.md) | Baseline models on payment data with scikit-learn | ⬜ |
-| 17 | [Tabular ML, Fraud and Anomalies](./notes/17-tabular-ml.md) | Payment failure predictor and anomaly detector, explained with SHAP | ⬜ |
-| 18 | [Deep Learning with PyTorch](./notes/18-deep-learning-pytorch.md) | PyTorch request classifier and an autoencoder for unusual payments | ⬜ |
-| 19 | [Transformers and LLMs from Scratch](./notes/19-transformers-from-scratch.md) | A tiny GPT trained on synthetic payment text | ⬜ |
-| 20 | [Fine-Tuning and Aligning LLMs](./notes/20-fine-tuning-llms.md) | A small model fine-tuned to turn plain text into payment JSON, against prompt-only | ⬜ |
-| 21 | [MLOps: From Training to Serving](./notes/21-mlops.md) | MLflow tracking, the fine-tuned model served behind the gateway, drift monitoring | ⬜ |
-| 22 | [Capstone: Your Own Models v2.0](./notes/22-ml-capstone.md) | Own models next to the LLMs, with a cost and quality report | ⬜ |
+| #  | Topic | What I build in the labs | Status |
+|----|-------|--------------------------|--------|
+| 16 | [ML Foundations](./notes/16-ml-foundations.md) | Baseline models on a public dataset with scikit-learn | ⬜ |
+| 17 | [Tabular ML, Fraud and Anomalies](./notes/17-tabular-ml.md) | A fraud model on a public dataset, explained with SHAP | ⬜ |
+| 18 | [Deep Learning with PyTorch](./notes/18-deep-learning-pytorch.md) | A PyTorch classifier and an autoencoder anomaly detector | ⬜ |
+| 19 | [Transformers and LLMs from Scratch](./notes/19-transformers-from-scratch.md) | A tiny GPT trained from scratch | ⬜ |
+| 20 | [Fine-Tuning and Aligning LLMs](./notes/20-fine-tuning-llms.md) | A small open model fine-tuned to output JSON, compared with prompting | ⬜ |
+| 21 | [MLOps: From Training to Serving](./notes/21-mlops.md) | A model tracked in MLflow and served with vLLM, with drift monitoring | ⬜ |
+| 22 | [Capstone: Your Own Models](./notes/22-ml-capstone.md) | A write-up comparing my own models with LLM calls on cost and quality | ⬜ |
 
-⬜ not started · 🟨 in progress · ✅ done (notes written, labs done, and the project's `topic-NN` tag cut)
+⬜ not started · 🟨 in progress · ✅ done (notes written, labs done, and for Part 1 the project's `topic-NN` tag cut)
 
 **Langfuse runs through the whole path.** It's set up in topic 1, and from then on every lab and project step is traced there: cost, latency, prompts and scores. Topic 11 goes deep on evals; topics 20 to 22 use it again to compare your own models with the LLMs. Topics 16 to 19 make no LLM calls, so they track experiments in MLflow and TensorBoard instead.
 
@@ -528,10 +528,10 @@ flowchart LR
 - A drift report with Evidently on shifted data
 
 
-### 22. [Capstone: Your Own Models v2.0](./notes/22-ml-capstone.md)
-*Goal: run your own models next to the LLMs, and show with numbers where each one wins.*
+### 22. [Capstone: Your Own Models](./notes/22-ml-capstone.md)
+*Goal: run your own models next to LLM calls, and show with numbers where each one wins.*
 
-- Your own models in the project: the failure predictor, the anomaly detector and the fine-tuned parser
+- Your own models side by side with LLM calls: the fraud model, the anomaly detector and the fine-tuned JSON model
 - A comparison of LLM-only against your own models on cost, latency and quality, run as Langfuse experiments on the same datasets
 - Model cards, an updated risk assessment, a recorded demo and a public write-up
 
